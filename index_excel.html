@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cursos de Excel 100% online | Rudy Anavisca</title>
+<meta name="description" content="Aprende Excel desde cero con ejercicios prácticos y destaca en tus estudios o en tu trabajo. Curso 100% online con Rudy Anavisca.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23217346'/><path d='M30 25l40 50M70 25L30 75' stroke='white' stroke-width='14' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#217346;       /* verde Excel */
+  --bosque:#0D2E1E;      /* fondo oscuro */
+  --menta:#E6F2EA;       /* fondo claro */
+  --grilla:#C5DCCD;      /* líneas de celda */
+  --dorado:#F5B83D;      /* resaltado de fórmula */
+  --tinta:#10231A;
+  --blanco:#FBFEFC;
+  --titulo:'Bricolage Grotesque',system-ui,sans-serif;
+  --texto:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texto);color:var(--tinta);background:var(--blanco);line-height:1.6;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--dorado);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+/* NAV */
+header{background:var(--bosque);color:var(--blanco);position:sticky;top:0;z-index:10}
+nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0;gap:1rem}
+.marca{display:flex;align-items:center;gap:.65rem;font-family:var(--titulo);font-weight:800;text-decoration:none}
+.marca i{width:34px;height:34px;border-radius:8px;background:var(--verde);display:grid;place-items:center;font-style:normal;font-size:1.1rem}
+.menu{display:flex;gap:1.6rem;list-style:none;padding:0;align-items:center}
+.menu a{text-decoration:none;font-weight:500;opacity:.85}
+.menu a:hover{opacity:1}
+.btn{display:inline-block;background:var(--dorado);color:var(--bosque);font-weight:600;padding:.8rem 1.5rem;border-radius:10px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 -2px rgba(0,0,0,.25)}
+.menu .btn{padding:.5rem 1.1rem;opacity:1}
+.btn.claro{background:transparent;color:var(--blanco);border:2px solid var(--grilla)}
+
+/* HERO */
+.hero{background:var(--bosque);color:var(--blanco);padding:4.5rem 0 5.5rem;position:relative;overflow:hidden;
+  background-image:linear-gradient(rgba(197,220,205,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(197,220,205,.07) 1px,transparent 1px);
+  background-size:56px 34px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.etiqueta{display:inline-flex;align-items:center;gap:.5rem;background:rgba(245,184,61,.14);color:var(--dorado);padding:.3rem .9rem;border-radius:99px;font-weight:600;font-size:.9rem;margin-bottom:1.2rem}
+.etiqueta::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dorado)}
+h1{font-family:var(--titulo);font-weight:800;font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.02;letter-spacing:-.025em}
+.hero p.sub{margin:1.4rem 0 2rem;font-size:1.2rem;max-width:34ch;color:#CFE3D6}
+.acciones{display:flex;gap:.9rem;flex-wrap:wrap}
+
+/* HOJA DE CÁLCULO (elemento memorable) */
+.hoja{background:var(--blanco);color:var(--tinta);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1);transform:rotate(1.2deg)}
+.barra{background:var(--verde);color:#fff;padding:.55rem .9rem;font-size:.85rem;font-weight:600;display:flex;gap:.4rem;align-items:center}
+.barra span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45)}
+.barra b{margin-left:.5rem;font-weight:600}
+.formula{display:flex;border-bottom:1px solid var(--grilla);font-size:.95rem}
+.formula em{font-style:normal;background:var(--menta);padding:.45rem .9rem;border-right:1px solid var(--grilla);font-weight:600;color:var(--verde)}
+.formula code{padding:.45rem .9rem;font-family:ui-monospace,Consolas,monospace;min-height:2.3rem}
+.formula code::after{content:"|";animation:cursor 1s steps(1) infinite;color:var(--verde)}
+@keyframes cursor{50%{opacity:0}}
+table.celdas{width:100%;border-collapse:collapse;font-size:.98rem}
+.celdas th{background:var(--menta);color:#4B6657;font-weight:600;font-size:.8rem;padding:.3rem;border:1px solid var(--grilla)}
+.celdas td{border:1px solid var(--grilla);padding:.5rem .8rem}
+.celdas td:first-child{background:var(--menta);color:#4B6657;font-size:.8rem;text-align:center;width:2.6rem;font-weight:600}
+.celdas input{width:100%;border:0;background:transparent;font:inherit;text-align:right;padding:0}
+.celdas input:focus{outline:2px solid var(--verde);outline-offset:4px;border-radius:2px}
+.celdas td.num{text-align:right}
+.celdas tr.total td{background:#FFF6DC;font-weight:700}
+.celdas tr.total td:last-child{outline:2px solid var(--dorado);outline-offset:-2px}
+.nota{padding:.7rem .9rem;font-size:.85rem;color:#4B6657;background:var(--menta)}
+
+/* SECCIONES */
+section{padding:5rem 0}
+h2{font-family:var(--titulo);font-weight:800;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:1rem}
+.intro{max-width:56ch}
+.curso{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.curso ul{list-style:none;padding:0;margin-top:1.5rem;display:grid;gap:.9rem}
+.curso li{padding-left:2rem;position:relative}
+.curso li::before{content:"✓";position:absolute;left:0;top:.1rem;width:1.4rem;height:1.4rem;border-radius:5px;background:var(--verde);color:#fff;font-size:.85rem;display:grid;place-items:center}
+.metricas{background:var(--menta);border-radius:18px;padding:2rem;display:grid;gap:1.6rem}
+.metrica .fila{display:flex;justify-content:space-between;font-weight:600;margin-bottom:.4rem}
+.riel{height:16px;background:#fff;border-radius:99px;overflow:hidden;border:1px solid var(--grilla)}
+.riel div{height:100%;background:var(--verde);border-radius:99px;width:var(--w)}
+.riel.oro div{background:var(--dorado)}
+
+.claro-bg{background:var(--menta)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.2rem}
+.info article{background:#fff;border:1px solid var(--grilla);border-radius:12px;padding:1.6rem;border-top:5px solid var(--verde)}
+.info article:nth-child(2){border-top-color:var(--dorado)}
+.info h3{font-family:var(--titulo);font-size:1.25rem;margin-bottom:.4rem}
+
+.horarios table{width:100%;border-collapse:collapse;margin-top:2rem;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--grilla)}
+.horarios th{background:var(--verde);color:#fff;text-align:left;padding:.8rem 1.1rem;font-weight:600}
+.horarios td{padding:.8rem 1.1rem;border-top:1px solid var(--grilla)}
+.horarios tr:nth-child(even) td{background:#F4FAF6}
+.tabla-scroll{overflow-x:auto}
+
+/* CTA */
+.cta{background:var(--verde);color:#fff;text-align:center;padding:5rem 0}
+.cta h2{max-width:20ch;margin-inline:auto}
+.cta p{margin-bottom:2rem;font-size:1.2rem}
+
+footer{background:var(--bosque);color:#B7D0C0;padding:2rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+
+@media (max-width:860px){
+  .hero .wrap,.curso{grid-template-columns:1fr;gap:2.5rem}
+  .info{grid-template-columns:1fr}
+  .menu li:not(:last-child){display:none}
+  .hoja{transform:none}
+  section{padding:3.5rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .formula code::after{animation:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="marca" href="#inicio"><i aria-hidden="true">X</i> Rudy Anavisca</a>
+      <ul class="menu">
+        <li><a href="#curso">El curso</a></li>
+        <li><a href="#informacion">Información</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a class="btn" href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="etiqueta">Online</span>
+        <h1>Cursos de Excel 100% online</h1>
+        <p class="sub">Aprende Excel desde cero con ejercicios prácticos y destaca en tus estudios o en tu trabajo.</p>
+        <div class="acciones">
+          <a class="btn" href="#contacto">Inscríbete ya</a>
+          <a class="btn claro" href="#curso">Ver el curso</a>
+        </div>
+      </div>
+
+      <!-- Hoja interactiva: cambia los números y el total se recalcula -->
+      <div class="hoja" aria-label="Ejemplo interactivo de hoja de cálculo">
+        <div class="barra"><span></span><span></span><span></span><b>Ventas.xlsx</b></div>
+        <div class="formula"><em>B6</em><code id="formula"></code></div>
+        <table class="celdas">
+          <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><b>Mes</b></td><td class="num"><b>Ventas</b></td></tr>
+            <tr><td>2</td><td>Enero</td><td><input type="number" value="1200" aria-label="Ventas de enero"></td></tr>
+            <tr><td>3</td><td>Febrero</td><td><input type="number" value="1850" aria-label="Ventas de febrero"></td></tr>
+            <tr><td>4</td><td>Marzo</td><td><input type="number" value="2300" aria-label="Ventas de marzo"></td></tr>
+            <tr><td>5</td><td>Abril</td><td><input type="number" value="2750" aria-label="Ventas de abril"></td></tr>
+            <tr class="total"><td>6</td><td>Total</td><td class="num" id="total">0</td></tr>
+          </tbody>
+        </table>
+        <div class="nota">Prueba: cambia un número y mira cómo se actualiza el total.</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="curso">
+    <div class="wrap curso">
+      <div>
+        <h2>Acerca del curso</h2>
+        <p class="intro">Excel 100% online, pensado para que practiques desde la primera clase.</p>
+        <ul>
+          <li>Con este curso aprenderás a utilizar Excel desde 0, aplicando ejercicios prácticos que te ayudarán a destacar en tus estudios o en tu trabajo.</li>
+          <li>Inscríbete ya, no lo esperes más.</li>
+        </ul>
+        <p style="margin-top:2rem"><a class="btn" style="background:var(--verde);color:#fff" href="#contacto">Quiero inscribirme</a></p>
+      </div>
+      <div class="metricas" aria-label="Distribución del curso">
+        <div class="metrica"><div class="fila"><span>Online</span><span>100%</span></div><div class="riel"><div style="--w:100%"></div></div></div>
+        <div class="metrica"><div class="fila"><span>Práctica</span><span>60%</span></div><div class="riel oro"><div style="--w:60%"></div></div></div>
+        <div class="metrica"><div class="fila"><span>Teórico</span><span>40%</span></div><div class="riel"><div style="--w:40%"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="informacion" class="claro-bg">
+    <div class="wrap">
+      <h2>Información</h2>
+      <p class="intro">Todo lo que necesitas saber antes de empezar.</p>
+      <div class="info">
+        <article><h3>Niveles disponibles</h3><p>Básico<br>Intermedio</p></article>
+        <article><h3>Duración</h3><p>2 meses por nivel.</p></article>
+        <article><h3>Información de pago</h3><p>Inscripción: <strong>Q 50</strong><br>Mensualidad: <strong>Q 100</strong></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="horarios" class="horarios">
+    <div class="wrap">
+      <h2>Horarios</h2>
+      <p class="intro">Elige el horario que mejor se adapte a ti.</p>
+      <div class="tabla-scroll">
+        <table>
+          <thead><tr><th>Día</th><th>Horario</th><th>Modalidad</th></tr></thead>
+          <tbody>
+            <tr><td>Sábado</td><td>17:00 a 18:00</td><td>Online</td></tr>
+            <tr><td>Domingo</td><td>8:00 a 9:00</td><td>Online</td></tr>
+            <tr><td>Domingo</td><td>9:00 a 10:00</td><td>Online</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contacto">
+    <div class="wrap">
+      <h2>Empieza hoy con Excel</h2>
+      <p>Inscríbete ya y no lo esperes más.</p>
+      <!-- CAMBIA el enlace por tu WhatsApp o correo: https://wa.me/502XXXXXXXX o mailto:tucorreo@ejemplo.com -->
+      <a class="btn" href="mailto:tucorreo@ejemplo.com?subject=Quiero%20inscribirme%20al%20curso%20de%20Excel">Contactar a Rudy</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Copyright © 2023 Designed by Rudy Anavisca. All rights reserved.</span>
+    <span>Cursos de Excel 100% online</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var inputs = document.querySelectorAll('.celdas input');
+  var total = document.getElementById('total');
+  var f = document.getElementById('formula');
+  var fmt = new Intl.NumberFormat('es-GT');
+  function calcular(){
+    var s = 0;
+    inputs.forEach(function(i){ s += Number(i.value) || 0; });
+    total.textContent = fmt.format(s);
+  }
+  inputs.forEach(function(i){ i.addEventListener('input', calcular); });
+  calcular();
+
+  // Escribe la fórmula una sola vez al cargar
+  var texto = '=SUMA(B2:B5)';
+  var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducir) { f.textContent = texto; return; }
+  var n = 0;
+  var t = setInterval(function(){
+    f.textContent = texto.slice(0, ++n);
+    if (n >= texto.length) clearInterval(t);
+  }, 110);
+})();
+</script>
+</body>
+</html>
