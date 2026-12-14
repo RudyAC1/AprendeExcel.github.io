@@ -107,7 +107,18 @@ h2{font-family:var(--titulo);font-weight:800;font-size:clamp(1.9rem,3.6vw,2.7rem
 footer{background:var(--bosque);color:#B7D0C0;padding:2rem 0;font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
 
+/* ILUSTRACIONES */
+.ilus{margin:0}
+.ilus svg{display:block;width:100%;height:auto}
+.ico{width:60px;height:60px;display:block;margin-bottom:1rem}
+.horarios .cabecera{display:grid;grid-template-columns:1fr 230px;gap:2rem;align-items:center}
+.cta .burbujas{width:130px;margin:0 auto 1.2rem;display:block}
+.cta .acciones{justify-content:center}
+.btn svg{width:20px;height:20px;vertical-align:-4px;margin-right:.5rem}
+
 @media (max-width:860px){
+  .horarios .cabecera{grid-template-columns:1fr}
+  .horarios .cabecera .ilus{max-width:220px}
   .hero .wrap,.curso{grid-template-columns:1fr;gap:2.5rem}
   .info{grid-template-columns:1fr}
   .menu li:not(:last-child){display:none}
@@ -182,6 +193,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
         <p style="margin-top:2rem"><a class="btn" style="background:var(--verde);color:#fff" href="#contacto">Quiero inscribirme</a></p>
       </div>
       <div class="metricas" aria-label="Distribución del curso">
+        <figure class="ilus">
+          <svg viewBox="0 0 360 225" role="img" aria-label="Laptop mostrando una hoja de Excel con gráficos">
+            <rect x="50" y="8" width="260" height="165" rx="12" fill="#10231A"/>
+            <rect x="60" y="18" width="240" height="145" rx="5" fill="#FBFEFC"/>
+            <path d="M60 18h240v22H60z" fill="#217346"/>
+            <circle cx="73" cy="29" r="3.5" fill="#fff" opacity=".6"/><circle cx="85" cy="29" r="3.5" fill="#fff" opacity=".6"/><circle cx="97" cy="29" r="3.5" fill="#fff" opacity=".6"/>
+            <path d="M60 60h240M60 80h240M60 100h240M60 120h240M60 140h240M100 40v123M150 40v123M200 40v123M250 40v123" stroke="#C5DCCD" stroke-width="1"/>
+            <rect x="72" y="112" width="22" height="46" fill="#217346"/>
+            <rect x="106" y="96" width="22" height="62" fill="#217346"/>
+            <rect x="140" y="78" width="22" height="80" fill="#F5B83D"/>
+            <rect x="174" y="62" width="22" height="96" fill="#217346"/>
+            <circle cx="247" cy="104" r="30" fill="#C5DCCD"/>
+            <path d="M247 104V74a30 30 0 0 1 27 42z" fill="#217346"/>
+            <path d="M247 104l-26 15a30 30 0 0 1-4-30z" fill="#F5B83D"/>
+            <path d="M24 173h312l-18 28H42z" fill="#0D2E1E"/>
+            <rect x="150" y="173" width="60" height="7" rx="3.5" fill="#217346"/>
+          </svg>
+        </figure>
         <div class="metrica"><div class="fila"><span>Online</span><span>100%</span></div><div class="riel"><div style="--w:100%"></div></div></div>
         <div class="metrica"><div class="fila"><span>Práctica</span><span>60%</span></div><div class="riel oro"><div style="--w:60%"></div></div></div>
         <div class="metrica"><div class="fila"><span>Teórico</span><span>40%</span></div><div class="riel"><div style="--w:40%"></div></div></div>
@@ -194,17 +223,47 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
       <h2>Información</h2>
       <p class="intro">Todo lo que necesitas saber antes de empezar.</p>
       <div class="info">
-        <article><h3>Niveles disponibles</h3><p>Básico<br>Intermedio</p></article>
-        <article><h3>Duración</h3><p>2 meses por nivel.</p></article>
-        <article><h3>Información de pago</h3><p>Inscripción: <strong>Q 50</strong><br>Mensualidad: <strong>Q 100</strong></p></article>
+        <article>
+          <svg class="ico" viewBox="0 0 64 64" role="img" aria-label="Escalones de nivel"><rect width="64" height="64" rx="14" fill="#E6F2EA"/><rect x="12" y="38" width="11" height="12" rx="2" fill="#217346" opacity=".5"/><rect x="26" y="28" width="11" height="22" rx="2" fill="#217346" opacity=".75"/><rect x="40" y="16" width="11" height="34" rx="2" fill="#217346"/><circle cx="45.5" cy="11" r="3.5" fill="#F5B83D"/></svg>
+          <h3>Niveles disponibles</h3><p>Básico<br>Intermedio</p>
+        </article>
+        <article>
+          <svg class="ico" viewBox="0 0 64 64" role="img" aria-label="Reloj"><rect width="64" height="64" rx="14" fill="#FFF6DC"/><circle cx="32" cy="32" r="17" fill="#fff" stroke="#217346" stroke-width="4"/><path d="M32 21v12l8 5" fill="none" stroke="#F5B83D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Duración</h3><p>2 meses por nivel.</p>
+        </article>
+        <article>
+          <svg class="ico" viewBox="0 0 64 64" role="img" aria-label="Monedas"><rect width="64" height="64" rx="14" fill="#E6F2EA"/><ellipse cx="32" cy="46" rx="16" ry="6" fill="#217346"/><ellipse cx="32" cy="41" rx="16" ry="6" fill="#2E9460"/><circle cx="32" cy="27" r="13" fill="#F5B83D"/><text x="32" y="33" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="17" fill="#0D2E1E">Q</text></svg>
+          <h3>Información de pago</h3><p>Inscripción: <strong>Q 50</strong><br>Mensualidad: <strong>Q 100</strong></p>
+        </article>
       </div>
     </div>
   </section>
 
   <section id="horarios" class="horarios">
     <div class="wrap">
-      <h2>Horarios</h2>
-      <p class="intro">Elige el horario que mejor se adapte a ti.</p>
+      <div class="cabecera">
+        <div>
+          <h2>Horarios</h2>
+          <p class="intro">Elige el horario que mejor se adapte a ti.</p>
+        </div>
+        <figure class="ilus">
+          <svg viewBox="0 0 230 180" role="img" aria-label="Calendario con sábado y domingo resaltados y un reloj">
+            <rect x="10" y="16" width="170" height="150" rx="14" fill="#fff" stroke="#C5DCCD" stroke-width="2"/>
+            <path d="M10 30a14 14 0 0 1 14-14h142a14 14 0 0 1 14 14v22H10z" fill="#217346"/>
+            <rect x="48" y="6" width="8" height="20" rx="4" fill="#0D2E1E"/><rect x="134" y="6" width="8" height="20" rx="4" fill="#0D2E1E"/>
+            <g fill="#C5DCCD">
+              <rect x="24" y="66" width="22" height="18" rx="4"/><rect x="52" y="66" width="22" height="18" rx="4"/><rect x="80" y="66" width="22" height="18" rx="4"/><rect x="108" y="66" width="22" height="18" rx="4"/><rect x="136" y="66" width="22" height="18" rx="4"/>
+              <rect x="24" y="92" width="22" height="18" rx="4"/><rect x="52" y="92" width="22" height="18" rx="4"/><rect x="80" y="92" width="22" height="18" rx="4"/><rect x="108" y="92" width="22" height="18" rx="4"/>
+              <rect x="24" y="118" width="22" height="18" rx="4"/><rect x="52" y="118" width="22" height="18" rx="4"/><rect x="80" y="118" width="22" height="18" rx="4"/><rect x="108" y="118" width="22" height="18" rx="4"/>
+            </g>
+            <rect x="136" y="92" width="22" height="18" rx="4" fill="#F5B83D"/>
+            <rect x="136" y="118" width="22" height="18" rx="4" fill="#F5B83D"/>
+            <circle cx="180" cy="130" r="38" fill="#0D2E1E"/>
+            <circle cx="180" cy="130" r="30" fill="#FBFEFC"/>
+            <path d="M180 112v19l12 7" fill="none" stroke="#217346" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </figure>
+      </div>
       <div class="tabla-scroll">
         <table>
           <thead><tr><th>Día</th><th>Horario</th><th>Modalidad</th></tr></thead>
@@ -220,10 +279,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
 
   <section class="cta" id="contacto">
     <div class="wrap">
+      <svg class="burbujas" viewBox="0 0 130 100" role="img" aria-label="Burbujas de conversación">
+        <path d="M14 10h66a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H40l-14 14V60H14A10 10 0 0 1 4 50V20a10 10 0 0 1 10-10z" fill="#FBFEFC"/>
+        <path d="M60 40h56a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-8v12L94 86H60a10 10 0 0 1-10-10V50a10 10 0 0 1 10-10z" fill="#F5B83D"/>
+        <path d="M18 24h52M18 36h34" stroke="#217346" stroke-width="5" stroke-linecap="round"/>
+        <path d="M66 56h44M66 68h28" stroke="#0D2E1E" stroke-width="5" stroke-linecap="round"/>
+      </svg>
       <h2>Empieza hoy con Excel</h2>
       <p>Inscríbete ya y no lo esperes más.</p>
-      <!-- CAMBIA el enlace por tu WhatsApp o correo: https://wa.me/502XXXXXXXX o mailto:tucorreo@ejemplo.com -->
-      <a class="btn" href="mailto:tucorreo@ejemplo.com?subject=Quiero%20inscribirme%20al%20curso%20de%20Excel">Contactar a Rudy</a>
+      <div class="acciones">
+        <a class="btn" href="https://wa.me/5023976040?text=Hola%20Rudy%2C%20quiero%20inscribirme%20al%20curso%20de%20Excel" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800 0-1.300.7-1.900.9-2.200.2-.3.5-.3.700-.3h.5c.2 0 .4 0 .6.500.2.600.8 2 .9 2.100.1.100.1.300 0 .5-.1.200-.2.300-.3.500l-.4.500c-.1.100-.3.300-.1.600.2.300.7 1.200 1.500 1.900 1 .9 1.900 1.200 2.200 1.300.3.100.5.100.6-.1.200-.2.700-.8.900-1.100.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.700-.1 1.300z"/></svg>WhatsApp 3976040
+        </a>
+        <a class="btn claro" href="mailto:orlandocastillo215@gmail.com?subject=Quiero%20inscribirme%20al%20curso%20de%20Excel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Escribir por correo
+        </a>
+      </div>
     </div>
   </section>
 </main>
