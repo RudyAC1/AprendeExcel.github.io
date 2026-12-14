@@ -107,6 +107,13 @@ h2{font-family:var(--titulo);font-weight:800;font-size:clamp(1.9rem,3.6vw,2.7rem
 footer{background:var(--bosque);color:#B7D0C0;padding:2rem 0;font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
 
+/* VIDEO DEMO */
+.demo{background:var(--bosque);color:var(--blanco);text-align:center}
+.demo .intro{margin-inline:auto;color:#CFE3D6}
+.video{aspect-ratio:16/9;width:min(880px,100%);margin:2.2rem auto 0;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 4px var(--verde),0 30px 60px -20px rgba(0,0,0,.7)}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.demo .enlace{display:inline-block;margin-top:1.4rem;color:var(--dorado);font-weight:600}
+
 /* ILUSTRACIONES */
 .ilus{margin:0}
 .ilus svg{display:block;width:100%;height:auto}
@@ -157,7 +164,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
         <p class="sub">Aprende Excel desde cero con ejercicios prácticos y destaca en tus estudios o en tu trabajo.</p>
         <div class="acciones">
           <a class="btn" href="#contacto">Inscríbete ya</a>
-          <a class="btn claro" href="#curso">Ver el curso</a>
+          <a class="btn claro" href="#demo">Ver el curso</a>
         </div>
       </div>
 
@@ -215,6 +222,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem
         <div class="metrica"><div class="fila"><span>Práctica</span><span>60%</span></div><div class="riel oro"><div style="--w:60%"></div></div></div>
         <div class="metrica"><div class="fila"><span>Teórico</span><span>40%</span></div><div class="riel"><div style="--w:40%"></div></div></div>
       </div>
+    </div>
+  </section>
+
+  <section id="demo" class="demo">
+    <div class="wrap">
+      <h2>Mira el curso en acción</h2>
+      <p class="intro">Un adelanto de lo que aprenderás en las clases.</p>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/rAJGfUGkYjQ" title="Video demo del curso de Excel" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <a class="enlace" href="https://youtu.be/rAJGfUGkYjQ" target="_blank" rel="noopener">Ver el video en YouTube</a>
     </div>
   </section>
 
